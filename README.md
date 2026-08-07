@@ -55,7 +55,7 @@ Extensions → Install Extension → paste this repository URL.
 Or manually:
 
 ```bash
-git clone https://github.com/YOURNAME/SillyTavern-ChatLifeline \
+git clone https://github.com/ryzendigo/SillyTavern-ChatLifeline \
   SillyTavern/data/<user>/extensions/chat-lifeline
 ```
 
