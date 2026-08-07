@@ -1,0 +1,12 @@
+{
+    "display_name": "Chat Lifeline",
+    "loading_order": 100,
+    "requires": [],
+    "optional": [],
+    "js": "index.js",
+    "css": "style.css",
+    "author": "ryzendigo",
+    "version": "1.0.0",
+    "homePage": "https://github.com/ryzendigo/SillyTavern-ChatLifeline",
+    "auto_update": true
+}

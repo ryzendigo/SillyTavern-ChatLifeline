@@ -1,0 +1,60 @@
+#chat_lifeline_banner {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10000;
+    padding: 10px 14px;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    background: var(--SmartThemeBlurTintColor, #2a2a2a);
+    border-bottom: 1px solid var(--SmartThemeBorderColor, #444);
+    color: var(--SmartThemeBodyColor, #eee);
+    font-size: 0.95em;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+#chat_lifeline_banner.critical {
+    background: #7f1d1d;
+    border-bottom-color: #ef4444;
+    color: #fff;
+    animation: cl_pulse 2s ease-in-out infinite;
+}
+
+@keyframes cl_pulse {
+    0%, 100% { box-shadow: 0 2px 12px rgba(239, 68, 68, 0.35); }
+    50%      { box-shadow: 0 2px 22px rgba(239, 68, 68, 0.75); }
+}
+
+#chat_lifeline_banner .cl_text {
+    flex: 1 1 320px;
+    line-height: 1.4;
+}
+
+#chat_lifeline_banner .cl_actions {
+    display: flex;
+    gap: 8px;
+    flex: 0 0 auto;
+}
+
+.chat_lifeline_settings label {
+    display: block;
+    margin-top: 8px;
+}
+
+.chat_lifeline_settings .cl_row {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.chat_lifeline_settings .cl_status {
+    margin-top: 8px;
+    opacity: 0.8;
+    font-size: 0.9em;
+    min-height: 1.2em;
+}
