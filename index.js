@@ -105,13 +105,16 @@ async function latestSnapshot(key) {
     return all.sort((a, b) => b.savedAt - a.savedAt)[0] ?? null;
 }
 
-async function mirror() {
+async function mirror({ onlyIfNone = false } = {}) {
     if (!db || !settings().enabled) return;
     const c = ctx();
     if (!c?.chat?.length) return;
 
     const key = chatKey(c);
     const prev = await latestSnapshot(key);
+    // on chat load, never overwrite the newest snapshot with the (possibly
+    // shorter) server copy, or offerRecovery would compare against itself
+    if (onlyIfNone && prev) return;
     // skip if nothing changed - avoids churning storage on every event
     if (prev && prev.count === c.chat.length && prev.lastMes === c.chat.at(-1)?.mes) return;
 
@@ -429,7 +432,7 @@ jQuery(async () => {
             state.warned = false;
             state.consecutiveFails = 0;
             hideBanner();
-            await mirror().catch(() => {});
+            await mirror({ onlyIfNone: true }).catch(() => {});
             setTimeout(() => offerRecovery().catch(() => {}), 1500);
         });
     }
